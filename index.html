@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las funciones que dejó tu madre</title>
+<meta name="claude:search" content="Sitio de lectura del libro «Las funciones que dejó tu madre», una guía en español para vivir con la pérdida de una madre. Se lee por capítulos, con una lámpara animada, programa de catorce días con casillas y una página final para escribir. Estética nocturna cálida, de luciérnagas y luz ámbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: un cuarto de noche con una lámpara encendida (la metáfora del capítulo 4).
+   Hero siempre en crepúsculo; la lectura cambia entre papel cálido y noche.
+   Tokens: papel, tinta, lámpara (ámbar), rosa, crepúsculo. Display Fraunces, texto Newsreader. */
+:root{
+  --paper:#F8F1EA; --paper-2:#F0E5DB; --ink:#2A2440; --muted:#6B627F;
+  --lamp:#C9822B; --lamp-soft:#F3D9A8; --rose:#B8607A; --dusk:#3B3566; --line:#E0D2C6;
+  --card:#FFFBF6;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Newsreader',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16122B; --paper-2:#1E1938; --ink:#EDE5F4; --muted:#A99FC0;
+  --lamp:#F2B556; --lamp-soft:#4A3A2A; --rose:#E59AB0; --dusk:#B5A9E6; --line:#2F2851; --card:#1C1735; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#16122B; --paper-2:#1E1938; --ink:#EDE5F4; --muted:#A99FC0;
+  --lamp:#F2B556; --lamp-soft:#4A3A2A; --rose:#E59AB0; --dusk:#B5A9E6; --line:#2F2851; --card:#1C1735; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.2rem;line-height:1.75;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+a{color:var(--lamp)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;left:-9999px}
+
+/* barra superior */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .name{font-family:var(--display);font-style:italic;font-size:1rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s}
+.top.show .name{opacity:1}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.95rem;line-height:1.3}
+.chip:hover{border-color:var(--lamp)}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--rose),var(--lamp))}
+.top .spacer{flex:1}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#F6EEF8;text-align:center;padding:92px 20px 64px;background:radial-gradient(70% 60% at 50% 30%,#5A3F66 0%,#2E2750 55%,#1A1633 100%);isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lamp{display:block;margin:0 auto;width:min(220px,52vw);background:none;border:0;padding:0}
+.lamp .glow{transform-origin:110px 150px;animation:breathe 5s ease-in-out infinite;opacity:.8}
+.lamp .halo{transition:opacity 1s,transform 1s;transform-origin:110px 150px}
+.hero.lit .halo{opacity:1;transform:scale(1.35)}
+.hero:not(.lit) .halo{opacity:.45}
+.lamp .swing{transform-origin:110px 0;animation:sway 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:1;transform:scale(1.12)}}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.hint{font-size:.95rem;opacity:.7;margin:6px 0 0;font-style:italic}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(2.4rem,7.5vw,4.8rem);line-height:1.05;margin:22px auto 0;max-width:15ch;text-wrap:balance;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:#F7CD8A}
+.hero .sub{font-family:var(--display);font-size:clamp(1.1rem,2.6vw,1.45rem);font-weight:300;margin:18px auto 0;max-width:30ch;opacity:.92;text-wrap:balance}
+.hero .tag{max-width:46ch;margin:22px auto 0;font-size:1.1rem;opacity:.82;font-style:italic;text-wrap:balance}
+.by{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;margin:26px 0 0;opacity:.85}
+.cta{display:inline-block;margin-top:30px;padding:13px 28px;border-radius:999px;background:#F2B556;color:#2A1D12;text-decoration:none;font-weight:500;box-shadow:0 0 0 0 rgba(242,181,86,.5);animation:pulse 3.6s ease-out infinite}
+.cta:hover{background:#F7C77C}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(242,181,86,0)}100%{box-shadow:0 0 0 0 rgba(242,181,86,0)}}
+.hero-fade{height:60px;margin-top:-1px;background:linear-gradient(#1A1633,var(--paper))}
+
+/* lectura */
+main{padding:0 18px}
+.wrap{max-width:660px;margin:0 auto}
+section.chap{padding:56px 0 24px}
+.kicker{font-family:var(--display);font-style:italic;color:var(--rose);font-size:1.05rem;margin:0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.2em 0 .6em;text-wrap:balance}
+h2 .n{display:block;font-weight:300;font-size:clamp(3.6rem,12vw,6rem);line-height:1;color:var(--lamp);opacity:.9;margin-bottom:6px}
+h3{font-family:var(--display);font-weight:500;font-size:1.3rem;margin:2em 0 .4em;color:var(--dusk)}
+p{margin:0 0 1.1em}
+strong{font-weight:500;color:var(--ink)}
+ul,ol{padding-left:1.2em;margin:0 0 1.3em}
+li{margin:.3em 0}
+li::marker{color:var(--lamp)}
+blockquote{margin:1.6em 0;padding:.6em 0 .6em 1.3em;border-left:3px solid var(--lamp);font-family:var(--display);font-weight:300;font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--ink)}
+blockquote p{margin:0 0 .5em}
+.tw{overflow-x:auto;margin:1.5em 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:1rem;line-height:1.5}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:500;color:var(--dusk)}
+tr:last-child td{border-bottom:0}
+hr{border:0;height:1px;background:var(--line);margin:2em 0}
+
+.part{position:relative;text-align:center;padding:110px 18px 60px;margin-top:40px}
+.part .lampdot{width:14px;height:14px;border-radius:50%;margin:0 auto 22px;background:var(--lamp);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 25%,transparent),0 0 40px 10px color-mix(in srgb,var(--lamp) 40%,transparent);animation:breathe 5s ease-in-out infinite}
+.part .kicker{letter-spacing:.04em}
+.part h2{margin:.2em auto 0;max-width:18ch}
+
+.safety{margin:2.2em 0;padding:1.2em 1.4em;border-radius:16px;background:var(--paper-2);border:1px solid var(--line);font-size:1.05rem}
+.safety h3{margin-top:0}
+.safety p:last-child{margin:0}
+
+/* catorce días */
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));max-width:1000px;margin:0 auto;padding:12px 0 24px}
+.day{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;font-size:1.05rem;line-height:1.6;transition:border-color .4s,box-shadow .6s,transform .3s}
+.day:hover{transform:translateY(-3px)}
+.day h2{font-size:1.25rem;margin:0 0 .5em;line-height:1.25}
+.day h2 .n{display:inline;font-size:1.25rem;margin:0;color:var(--lamp)}
+.day p{margin:0 0 .8em}
+.day blockquote{font-size:1.05rem;margin:.8em 0}
+.day label{display:inline-flex;align-items:center;gap:10px;font-size:.95rem;color:var(--muted);cursor:pointer;margin-top:4px}
+.day input{width:20px;height:20px;accent-color:var(--lamp)}
+.day.done{border-color:var(--lamp);box-shadow:0 0 36px -6px color-mix(in srgb,var(--lamp) 55%,transparent)}
+.day.done label{color:var(--lamp)}
+.dayline{text-align:center;color:var(--muted);font-size:1rem;margin:0 0 6px;font-style:italic}
+
+/* página final */
+.final{background:var(--paper-2);border-radius:24px;padding:34px 24px 30px;max-width:700px;margin:0 auto}
+.final h3{margin:1.6em 0 .4em}
+.final textarea{width:100%;min-height:92px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;line-height:1.6;padding:12px 14px}
+.final textarea::placeholder{color:var(--muted);font-style:italic}
+.final input[type=date]{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:6px 10px}
+.saved{font-size:.9rem;color:var(--muted);font-style:italic;margin-top:18px}
+
+footer{text-align:center;padding:90px 20px 110px;font-family:var(--display);font-weight:300}
+footer .big{font-size:clamp(1.6rem,5vw,2.4rem);font-style:italic;margin:0 0 6px}
+footer small{display:block;margin-top:26px;color:var(--muted);font-family:var(--body);font-size:.95rem}
+
+/* índice lateral */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(380px,92vw);z-index:40;background:var(--paper);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:70px 22px 40px;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer h4{font-family:var(--display);font-style:italic;font-weight:400;color:var(--rose);margin:26px 0 6px;font-size:1rem}
+.drawer a{display:flex;gap:12px;align-items:baseline;padding:6px 0;text-decoration:none;color:var(--ink);font-size:1.05rem;line-height:1.4}
+.drawer a:hover{color:var(--lamp)}
+.drawer a i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);transform:translateY(-1px);transition:all .6s}
+.drawer a.read i{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 10px 2px color-mix(in srgb,var(--lamp) 60%,transparent)}
+.drawer a.here{font-weight:500}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(10,8,25,.5);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.x{position:absolute;top:14px;right:14px}
+
+/* días difíciles */
+.sos{position:fixed;right:14px;bottom:14px;z-index:30;border:1px solid var(--lamp);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:.95rem;box-shadow:0 6px 24px -8px rgba(0,0,0,.35)}
+.sos:hover{background:var(--lamp);color:#2A1D12}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,8,25,.6)}
+.modal.open{display:flex}
+.sheet{position:relative;background:var(--paper);border-radius:22px;max-width:620px;width:100%;max-height:90vh;overflow-y:auto;padding:34px 28px 28px;font-size:1.08rem;line-height:1.65;animation:rise .5s ease both}
+.sheet h2{font-size:1.7rem;margin-top:0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.pre{opacity:0;transform:translateY(16px)}
+.rv{transition:opacity 1s ease,transform 1s ease}
+.hero .stagger>*{animation:rise 1.2s ease both}
+.hero .stagger>*:nth-child(2){animation-delay:.2s}.hero .stagger>*:nth-child(3){animation-delay:.4s}.hero .stagger>*:nth-child(4){animation-delay:.6s}.hero .stagger>*:nth-child(5){animation-delay:.8s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}}
+@media print{.top,.sos,.drawer,.hero canvas{display:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <button class="chip" id="openMenu" aria-expanded="false" aria-controls="drawer">Índice</button>
+  <span class="name">Las funciones que dejó tu madre</span>
+  <span class="spacer"></span>
+  <button class="chip" id="theme" aria-label="Cambiar entre modo claro y oscuro">Luz</button>
+  <div class="bar" id="bar"></div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Índice del libro">
+  <button class="chip x" id="closeMenu">Cerrar</button>
+  <h4>Comienzo</h4><a href="#antes-de-empezar"><i></i><span>Antes de empezar</span></a><h4>Primera parte: Nombrar la pérdida real</h4><a href="#1-no-te-falta-solo-una-persona"><i></i><span>No te falta solo una persona</span></a><a href="#2-el-dolor-tiene-direccion"><i></i><span>El dolor tiene dirección</span></a><a href="#3-el-archivo-de-lo-que-quedo-sin-recipiente"><i></i><span>El archivo de lo que quedó sin recipiente</span></a><h4>Segunda parte: Lo que ella hacía y qué hacer ahora</h4><a href="#4-la-red-de-funciones-huerfanas"><i></i><span>La red de funciones huérfanas</span></a><a href="#5-la-herencia-que-se-puede-devolver"><i></i><span>La herencia que se puede devolver</span></a><a href="#6-el-permiso-futuro"><i></i><span>El permiso futuro</span></a><h4>Tercera parte: Seguir conversando sin quedarse atrapado</h4><a href="#7-conversaciones-con-un-final-seguro"><i></i><span>Conversaciones con un final seguro</span></a><a href="#8-la-conversacion-falsa-y-el-banco-de-contradicciones"><i></i><span>La conversación falsa y el banco de contradicciones</span></a><a href="#9-el-museo-privado-recordar-sin-reconstruir-una-carcel"><i></i><span>El museo privado: recordar sin reconstruir una cárcel</span></a><h4>Cuarta parte: El duelo dentro de los días</h4><a href="#10-los-dias-invisibles"><i></i><span>Los días invisibles</span></a><a href="#11-el-cuerpo-de-la-ausencia"><i></i><span>El cuerpo de la ausencia</span></a><a href="#12-cuando-los-consejos-son-otra-violencia"><i></i><span>Cuando los consejos son otra violencia</span></a><h4>Quinta parte: La relación después de la relación</h4><a href="#13-continuidad-sin-idealizacion"><i></i><span>Continuidad sin idealización</span></a><a href="#14-las-lealtades-que-nadie-deberia-pagar"><i></i><span>Las lealtades que nadie debería pagar</span></a><a href="#15-una-madre-que-cabe-en-una-vida"><i></i><span>Una madre que cabe en una vida</span></a><h4>Sexta parte: Catorce días para recuperar orientación</h4><a href="#catorce-dias"><i></i><span>Los catorce días</span></a><h4>Apéndices</h4><a href="#a-guia-para-una-conversacion-de-apoyo"><i></i><span>A. Guía para una conversación de apoyo</span></a><a href="#b-cuando-el-duelo-se-mezcla-con-una-relacion-dificil"><i></i><span>B. Cuando el duelo se mezcla con una relación difícil</span></a><a href="#c-senales-de-que-necesitas-mas-apoyo"><i></i><span>C. Señales de que necesitas más apoyo</span></a><a href="#d-la-pagina-para-los-dias-mas-dificiles"><i></i><span>D. La página para los días más difíciles</span></a><a href="#epilogo"><i></i><span>Epílogo</span></a><a href="#pagina-final"><i></i><span>Página final</span></a>
+</nav>
+
+<section class="hero" id="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="stagger">
+    <button class="lamp" id="lamp" aria-label="Encender más luz">
+      <svg viewBox="0 0 220 220" role="img" aria-label="Una lámpara colgante">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".95"/><stop offset=".35" stop-color="#F2B556" stop-opacity=".45"/><stop offset="1" stop-color="#F2B556" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="halo" cx="110" cy="150" r="105" fill="url(#g)"/>
+        <g class="swing">
+          <line x1="110" y1="0" x2="110" y2="86" stroke="#CDBFE0" stroke-opacity=".6" stroke-width="1.5"/>
+          <path d="M72 128 Q72 88 110 86 Q148 88 148 128 Z" fill="#6B4E7E"/>
+          <path d="M72 128 Q72 88 110 86 Q148 88 148 128" fill="none" stroke="#F2B556" stroke-opacity=".6" stroke-width="1.5"/>
+          <ellipse class="glow" cx="110" cy="138" rx="17" ry="17" fill="#FFE3A8"/>
+          <ellipse cx="110" cy="136" rx="9" ry="9" fill="#FFF6DD"/>
+        </g>
+      </svg>
+    </button>
+    <p class="hint">Toca la lámpara</p>
+    <h1>Las funciones que <em>dejó</em> tu madre</h1>
+    <p class="sub">Guía para vivir con una pérdida que no termina</p>
+    <p class="tag">Una propuesta para quien ya escuchó consejos, leyó mucho, intentó seguir adelante y descubrió que su dolor necesita otro lenguaje.</p>
+    <p class="by">Cristian Gomez</p>
+    <a class="cta" href="#antes-de-empezar">Empezar a leer, despacio</a>
+  </div>
+</section>
+<div class="hero-fade"></div>
+
+<main>
+<section class="chap" id="antes-de-empezar" data-sec><div class="wrap"><p class="kicker">Para empezar</p><h2>Antes de empezar</h2><p>Este libro no te pedirá que cierres una etapa, que olvides, que agradezcas la vida o que conviertas el dolor en un aprendizaje. Tampoco te dirá que tu madre vive dentro de ti como si esa frase resolviera algo.</p>
+<p>Su propósito es más pequeño y, quizá por eso, más posible: <strong>que el dolor ocupe un lugar que te permita volver a vivir también en otros lugares</strong>.</p>
+<p>No todas las personas pueden o quieren regresar al estado anterior. Quizá ese estado ya no exista. Tampoco hay un tiempo correcto para extrañar. Hay duelos que se vuelven más ásperos meses o años después, cuando termina la conmoción y aparece la vida cotidiana.</p>
+<p>Este texto está dirigido a personas de cualquier edad que hayan perdido a una madre o a la figura que cumplió ese papel. Si tu relación fue amorosa, distante, conflictiva, intermitente o una mezcla de todas esas cosas, tienes lugar aquí.</p>
+<blockquote>
+<p>La muerte de una madre no es una pérdida única: es la desaparición de una persona y, al mismo tiempo, la alteración de varios sistemas interiores.</p>
+</blockquote>
+<p>Si has probado muchas cosas, no es una prueba de que estés roto. Tal vez intentaste soluciones diseñadas para un duelo distinto del tuyo. La meta no es obligarte a una idea más, sino ayudarte a descubrir la forma exacta de tu pérdida.</p>
+<h3>Cómo usar estas páginas</h3>
+<p>Lee despacio. Un capítulo puede hacerse en un día o en una semana. Si un ejercicio te desborda, no es un examen: puedes reducirlo, posponerlo o hacerlo acompañado. Es preferible una frase sincera que veinte páginas escritas por cumplir.</p>
+<p>Marca estas tres señales:</p>
+<ul>
+<li><strong>Pausa:</strong> necesitas detenerte o hacer otra cosa.</li>
+<li><strong>Presencia:</strong> puedes seguir, aunque aparezca tristeza.</li>
+<li><strong>Desborde:</strong> la tristeza te desconecta por completo de la realidad o amenaza tu seguridad.</li>
+</ul>
+<p>El borde entre pausa y desborde es importante. No siempre conviene profundizar. A veces la tarea más valiosa es recuperar agua, comida, sueño, una ducha o la compañía de alguien real.</p><div class="safety"><h3>Una nota de seguridad</h3><p>Si tienes pensamientos de hacerte daño, de no querer despertar, o sientes que podrías perder el control, no lo atravieses solo. Contacta servicios de emergencia o crisis de tu país, una persona de confianza o un profesional de salud mental. Si no puedes hablar, envía un mensaje literal: “No estoy seguro de mí. Necesito compañía”.</p>
+<p>Este librito es un apoyo y no reemplaza atención médica o psicológica. Pedir ayuda especializada no significa que los demás recursos hayan fracasado. Puede significar que tu dolor necesita más de una lengua, más de un lugar o más de una persona.</p></div></div></section>
+<header class="part" id="primera-parte-nombrar-la-perdida-real"><div class="lampdot"></div><p class="kicker">Primera parte</p><h2>Nombrar la pérdida real</h2></header>
+<section class="chap" id="1-no-te-falta-solo-una-persona" data-sec><div class="wrap"><h2><span class="n">1</span>No te falta solo una persona</h2><p>Cuando muere una madre, los demás suelen entender una ausencia. Tú puedes sentir muchas.</p>
+<p>Tal vez echas de menos:</p>
+<ul>
+<li>a la persona que sabía de dónde venías;</li>
+<li>a quien podía confirmar que un recuerdo existió;</li>
+<li>a la primera persona a la que llamabas con una noticia;</li>
+<li>a una voz capaz de tranquilizarte;</li>
+<li>a alguien ante quien todavía podías ser hijo o hija;</li>
+<li>a la posibilidad de reparar algo;</li>
+<li>a la idea del futuro;</li>
+<li>incluso a la discusión que soñabas terminar de otra manera.</li>
+</ul>
+<p>No todas esas pérdidas son iguales. Una sola palabra puede ocultar diferencias enormes. Decir “la extraño” no distingue entre extrañar su cuerpo, su aprobación, su cuidado, su testimonio o la idea de que ella vigilaba el mundo para ti.</p>
+<p>En estas páginas llamaremos <strong>función materna</strong> a cada trabajo interior o práctico que ella realizaba para ti. No es una descripción de lo que una madre ideal debería hacer. Es un registro de lo que ocurría entre ustedes dos.</p>
+<p>Algunas funciones son cálidas. Otras son complicadas:</p>
+<ul>
+<li>dar permiso;</li>
+<li>preocupar;</li>
+<li>contener;</li>
+<li>contradecir;</li>
+<li>dar nombre a las cosas;</li>
+<li>sostener una versión familiar;</li>
+<li>crear culpa;</li>
+<li>ofrecer un punto de retorno;</li>
+<li>escuchar;</li>
+<li>proteger;</li>
+<li>necesitarte;</li>
+<li>excluir a otros;</li>
+<li>recordarte quién eras;</li>
+<li>impedir que cambiaras.</li>
+</ul>
+<p>Que una función produzca sufrimiento no significa que sea sencilla de perder. El papel doloroso también puede haber organizado años enteros. Cuando desaparece, queda una estructura vacía que todavía espera una respuesta.</p>
+<h3>La pregunta que cambia el duelo</h3>
+<p>En lugar de preguntarte solo:</p>
+<blockquote>
+<p>“¿Cuánto la extraño?”</p>
+</blockquote>
+<p>prueba:</p>
+<blockquote>
+<p>“¿Qué función suya busca mi mente ahora?”</p>
+</blockquote>
+<p>No esperes una respuesta correcta. Escríbela aunque parezca infantil:</p>
+<ul>
+<li>“Busco que me diga si hice bien.”</li>
+<li>“Busco que alguien me confirme que lo recuerdo correctamente.”</li>
+<li>“Busco que me regañe para sentir que hay límites.”</li>
+<li>“Busco que me diga que ya puedo descansar.”</li>
+<li>“Busco que me haga volver a casa.”</li>
+</ul>
+<p>Esto no intenta reemplazarla. Intenta observar la pérdida con precisión. El dolor general no ofrece instrucciones; el dolor específico, a veces, sí.</p>
+<h3>Experimento: Las seis ausencias</h3>
+<p>Completa seis frases distintas:</p>
+<ol>
+<li>Extraño a la persona que...</li>
+<li>Extraño lo que ella hacía por mí...</li>
+<li>Extraño lo que yo hacía por ella...</li>
+<li>Extraño quién era yo cuando estaba con ella...</li>
+<li>Extraño lo que aún habría sido posible...</li>
+<li>Extraño una versión de ella que no siempre existió...</li>
+</ol>
+<p>No corrijas las contradicciones. “Amé a mi madre” y “ella sabía dañarme” pueden ocupar la misma página.</p>
+<p>No estás construyendo un expediente. Estás dejando de obligar a una sola palabra a describir demasiadas pérdidas.</p></div></section>
+<section class="chap" id="2-el-dolor-tiene-direccion" data-sec><div class="wrap"><h2><span class="n">2</span>El dolor tiene dirección</h2><p>El duelo no siempre apunta hacia el mismo lugar. Puede parecer idéntico durante días y estar causado por mecanismos diferentes. Distinguir la dirección no elimina la emoción, pero evita aplicar el remedio equivocado.</p>
+<h3>Cinco direcciones</h3>
+<p><strong>1. Hacia el pasado</strong></p>
+<p>“Si hubiera llamado.”<br />
+“Si hubiera entendido antes.”<br />
+“Si hubiera dicho algo más.”</p>
+<p>Aquí el dolor quiere cambiar un hecho que ya no puede editarse. La mente imagina caminos alternativos y los revisa como si una revisión suficiente pudiera abrir una puerta.</p>
+<p><strong>2. Hacia el presente</strong></p>
+<p>“Hoy nadie me recibe.”<br />
+“No sé con quién hablar cuando pasa algo.”<br />
+“Mi vida cotidiana perdió una pieza.”</p>
+<p>El problema no es solo recordar. Hay una necesidad concreta y presente que quedó sin destinatario.</p>
+<p><strong>3. Hacia el futuro</strong></p>
+<p>“No verá esto.”<br />
+“No conocerá a esa persona.”<br />
+“No estaré donde ella imaginó.”</p>
+<p>Aquí aparece la pérdida de un futuro compartido. Se llora lo que no llegó a ocurrir.</p>
+<p><strong>4. Hacia el cuerpo</strong></p>
+<p>El pecho, el estómago, la garganta, el sueño. A veces no hay pensamiento antes del dolor. Existe una alarma corporal que recuerda antes que la narrativa.</p>
+<p><strong>5. Hacia la identidad</strong></p>
+<p>“Ya no soy hija de alguien.”<br />
+“Sin ella, no sé qué me sostiene.”<br />
+“Si la suelto, perderé mi lugar.”</p>
+<p>Esta dirección puede aparecer cuando gran parte de la identidad estaba organizada alrededor de amar, cuidar, rebelarse o satisfacer a esa madre.</p>
+<h3>La brújula de treinta segundos</h3>
+<p>Cuando llegue una oleada, pregunta en orden:</p>
+<ol>
+<li>¿Qué estoy intentando recuperar: el pasado, una compañía presente, un futuro o una identidad?</li>
+<li>¿Qué parte es recuerdo?</li>
+<li>¿Qué parte necesita una acción hoy?</li>
+</ol>
+<p>Ejemplo:</p>
+<blockquote>
+<p>Aparece un recuerdo de la voz de mi madre.</p>
+<p>Dirección: pasado.  </p>
+<p>Pero la necesidad de que alguien me tranquilice ocurre en el presente.  </p>
+<p>Mi acción actual puede ser enviar un mensaje, preparar agua caliente, salir de la habitación o llamar a una persona.</p>
+</blockquote>
+<p>Recordar puede ser inevitable. Quedarse solo con ese recuerdo no siempre lo es.</p>
+<h3>Para la noche</h3>
+<p>Escribe una sola línea:</p>
+<blockquote>
+<p>“Hoy, la parte más intensa de mi duelo apuntó hacia ______”.</p>
+</blockquote>
+<p>Después añade:</p>
+<blockquote>
+<p>“Eso no demuestra que todo mi duelo sea de ese tipo”.</p>
+</blockquote>
+<p>Esta última frase evita convertir una ola en clima permanente.</p></div></section>
+<section class="chap" id="3-el-archivo-de-lo-que-quedo-sin-recipiente" data-sec><div class="wrap"><h2><span class="n">3</span>El archivo de lo que quedó sin recipiente</h2><p>Una pena puede persistir porque no encuentra dónde ponerse. Existe la palabra, pero no la función. Existe el amor, pero no la persona. Existe la rabia, pero nadie acepta escucharla.</p>
+<p>Llamaremos <strong>recipiente</strong> a aquello que puede sostener temporalmente una experiencia sin resolverla: una persona, un lugar, una hoja, un ritual, una caminata, una cita profesional o un momento del día.</p>
+<p>No todo puede ser contado. Algunas cosas necesitan ser movidas. Otras necesitan silencio. Otras requieren hechos.</p>
+<p>Hay cuatro recipientes básicos:</p>
+<h3>Recipiente de palabra</h3>
+<p>Sirve cuando la experiencia necesita nombre, testigo o explicación. No requiere consejo. Puede comenzar con: “Esto hoy no tiene solución; solo necesito decirlo”.</p>
+<h3>Recipiente de cuerpo</h3>
+<p>Sirve cuando aparece tensión, letargo, náuseas, hipervigilancia o agotamiento. Puede incluir estirarse, comer algo, acostarse, caminar lentamente, respirar con el tiempo de salida más largo o acudir a atención médica.</p>
+<h3>Recipiente de acción</h3>
+<p>Sirve para una necesidad práctica: cocinar, ordenar una fecha, pedir ayuda, conservar una pertenencia, pagar un trámite o decidir qué hacer con un objeto.</p>
+<h3>Recipiente de sentido</h3>
+<p>Sirve para preguntas que no tienen respuesta rápida: “¿Quién soy ahora?”, “¿Qué me corresponde conservar?”, “¿Cómo puedo amar sin repetir?”.</p>
+<p>El error frecuente es poner una experiencia en un recipiente incapaz de sostenerla. Una caminata no responderá una disputa legal. Una explicación no calmará todos los insomnios. Una meditación no resuelve la soledad material.</p>
+<h3>Inventario de recipientes</h3>
+<p>Escribe tres experiencias dolorosas recientes. Para cada una, anota:</p>
+<ul>
+<li>¿Qué ocurrió?</li>
+<li>¿Dónde apareció la necesidad?</li>
+<li>¿En qué recipiente intenté ponerla?</li>
+<li>¿Sostuvo algo o desbordó?</li>
+<li>¿Qué recipiente más pequeño podría probar?</li>
+</ul>
+<p>“Más pequeño” importa. A veces el duelo pide demasiado: una conversación completa, una reconciliación interior, una solución definitiva. Puedes reducir la tarea.</p>
+<p>No necesitas explicar la muerte completa. Necesitas descubrir dónde poner los próximos cinco minutos.</p></div></section>
+<header class="part" id="segunda-parte-lo-que-ella-hacia-y-que-hacer-ahora"><div class="lampdot"></div><p class="kicker">Segunda parte</p><h2>Lo que ella hacía y qué hacer ahora</h2></header>
+<section class="chap" id="4-la-red-de-funciones-huerfanas" data-sec><div class="wrap"><h2><span class="n">4</span>La red de funciones huérfanas</h2><p>No se reemplaza a una madre. Pero muchas de las funciones que ella cumplía pueden dejar de depender de una sola ausencia.</p>
+<p>Imagina una gran casa iluminada desde una única lámpara. Cuando se apaga, parece que todo quedó oscuro. La primera tarea no es fabricar una lámpara idéntica. Es saber dónde falta luz y distribuir otras fuentes.</p>
+<p>Una red puede incluir:</p>
+<ul>
+<li>dos personas distintas a quienes llamar;</li>
+<li>una terapeuta;</li>
+<li>una amiga que escuche;</li>
+<li>un médico;</li>
+<li>una receta que calme;</li>
+<li>un banco, canción, sendero o mesa;</li>
+<li>un objeto que no represente una respuesta, sino una pausa;</li>
+<li>una comunidad;</li>
+<li>una práctica religiosa o espiritual, si tiene sentido para ti;</li>
+<li>una actividad que devuelva competencia o utilidad.</li>
+</ul>
+<h3>Mapa de sustituciones sin reemplazo</h3>
+<p>Haz una tabla de cuatro columnas:</p>
+<ol>
+<li>La función que ella cumplía.</li>
+<li>Lo que necesito exactamente.</li>
+<li>Quién o qué puede sostener una parte.</li>
+<li>Qué no se puede sustituir.</li>
+</ol>
+<p>Ejemplo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Necesidad exacta</th>
+<th>Una ayuda parcial</th>
+<th>Lo irreemplazable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Me conocía desde siempre</td>
+<td>Que alguien recuerde mi historia</td>
+<td>Una prima y fotografías</td>
+<td>La memoria única de mi madre</td>
+</tr>
+<tr>
+<td>Me daba permiso</td>
+<td>Dejar de sobreexigirme</td>
+<td>Un acuerdo conmigo y con mi pareja</td>
+<td>Su voz y su mirada</td>
+</tr>
+<tr>
+<td>Me señalaba los riesgos</td>
+<td>Evaluar una decisión</td>
+<td>Un profesional o una amiga prudente</td>
+<td>Su manera particular de proteger</td>
+</tr>
+</tbody>
+</table></div>
+<p>La última columna impide engañarte. No se trata de fingir que una función desaparecida quedó resuelta porque encontraste ayuda. Se trata de que la necesidad no permanezca completamente sola.</p>
+<h3>Regla de dos personas</h3>
+<p>Si una función importante depende ahora únicamente de una persona:</p>
+<ol>
+<li>agradece que exista;</li>
+<li>busca una segunda fuente;</li>
+<li>no esperes que nadie cumpla veinte papeles.</li>
+</ol>
+<p>Una sola persona no debería recibir el peso completo de una madre ausente. Distribuir no disminuye el vínculo. Reduce la presión sobre los vínculos vivos.</p>
+<h3>Prueba de siete días</h3>
+<p>Elige una función pequeña, no la más dolorosa. Por ejemplo, “que alguien se interese por mi día”.</p>
+<p>Durante siete días, solicita o construye esa experiencia en dos lugares diferentes. Observa qué ocurre. No evalúes si borró el dolor. Evalúa si te devolvió un poco de orientación, descanso o compañía.</p>
+<p>La pregunta es:</p>
+<blockquote>
+<p>“¿Esto aumenta mi capacidad de permanecer en la vida durante la siguiente hora?”</p>
+</blockquote>
+<p>No exigimos permanencia. Trabajamos por horas, porque el duelo prolongado puede hacer que los planes grandes parezcan ficticios.</p></div></section>
+<section class="chap" id="5-la-herencia-que-se-puede-devolver" data-sec><div class="wrap"><h2><span class="n">5</span>La herencia que se puede devolver</h2><p>Además de bienes y recuerdos, una madre deja instrucciones. Algunas fueron habladas. Otras estaban escondidas en silencios, gestos, permisos y miedos.</p>
+<p>Una herencia interior puede decir:</p>
+<ul>
+<li>“Nadie puede ocuparse de sí mismo sin mí.”</li>
+<li>“Ser fuerte es no pedir.”</li>
+<li>“Si descanso, abandono.”</li>
+<li>“La familia se mantiene mediante sacrificio.”</li>
+<li>“No debería ser más feliz que mi madre.”</li>
+<li>“El amor exige estar disponible siempre.”</li>
+<li>“No se habla de lo que duele.”</li>
+</ul>
+<p>Tal vez heredaste fuerzas necesarias. Tal vez heredaste límites que ya no necesitas.</p>
+<p>Clasifica las herencias en tres cajas.</p>
+<h3>Caja uno: Conservar</h3>
+<p>Algo que conoces, reconoces y eliges. No porque sea de tu madre, sino porque todavía tiene valor para ti.</p>
+<p>Ejemplo: “Conservo su insistencia en atender a quien llega a casa”.</p>
+<h3>Caja dos: Transformar</h3>
+<p>Algo valioso que necesita una forma nueva.</p>
+<p>Ejemplo: “Transformo su cuidado agotador en un cuidado que permite pedir relevo”.</p>
+<h3>Caja tres: Devolver</h3>
+<p>Algo que no nació como responsabilidad tuya.</p>
+<p>La devolución puede ser simbólica. Escribe:</p>
+<blockquote>
+<p>“Esto salió de tu historia y terminó en la mía. Lo veo. No lo desprecio. Pero no seguiré cargándolo como si fuera una prueba de amor”.</p>
+</blockquote>
+<p>Puedes devolver:</p>
+<ul>
+<li>la obligación de mantener un personaje;</li>
+<li>una culpa que no te corresponde;</li>
+<li>una emoción que ella evitaba sentir;</li>
+<li>la tarea de completar su vida;</li>
+<li>el deber de callar para que otros estén tranquilos;</li>
+<li>la prohibición de tener una vida diferente.</li>
+</ul>
+<h3>Ceremonia de devolución</h3>
+<p>No necesitas actuarla frente a una imagen. Hazlo en privado si lo deseas.</p>
+<ol>
+<li>Nombra una sola herencia.</li>
+<li>Explica quién la necesitó y qué le proporcionó.</li>
+<li>Distingue comprensión de aceptación.</li>
+<li>Formula una devolución concreta.</li>
+</ol>
+<p>Ejemplo:</p>
+<blockquote>
+<p>“Mi madre controlaba porque el desorden había significado peligro. Entiendo por qué aprendió a controlarse y a controlar. No necesito repetir su vigilancia para honrar su miedo. Devuelvo la obligación de anticiparlo todo”.</p>
+</blockquote>
+<p>Comprender no te obliga a justificar. Desobedecer no te obliga a odiar.</p></div></section>
+<section class="chap" id="6-el-permiso-futuro" data-sec><div class="wrap"><h2><span class="n">6</span>El permiso futuro</h2><p>Una de las trabas menos visibles del duelo es la sensación de que avanzar también avanza la muerte. El tiempo que te separa de su último día puede sentirse como una distancia traicionera.</p>
+<p>“Si estoy bien, ¿qué ocurrió con ella?”<br />
+“Si sigo mi vida, ¿la dejo atrás?”<br />
+“Si amo de nuevo, ¿ocupo ese lugar?”</p>
+<p>No existe una plaza exclusiva en el interior. El amor no siempre expulsa el amor anterior.</p>
+<p>Llamaremos <strong>permiso futuro</strong> a una autorización sencilla para vivir algo que tu madre nunca conoció. No se trata de buscar su aprobación imaginaria. Se trata de reconocer que seguir viviendo requerirá decisiones que nadie puede firmar por ti.</p>
+<p>Completa estas líneas:</p>
+<ul>
+<li>Puedo disfrutar ______ sin que mi dolor sea falso.</li>
+<li>Puedo fallar ______ sin que sea una traición a ella.</li>
+<li>Puedo cambiar ______ aunque ella no lo aprobara.</li>
+<li>Puedo olvidar su voz durante ______ sin perder todo el vínculo.</li>
+<li>Puedo crear ______ que no forme parte de la historia familiar.</li>
+<li>Puedo descansar de extrañar.</li>
+</ul>
+<p>Ese último permiso es difícil. Algunas personas convierten el recuerdo en una vigilancia permanente, como si dejar de pensar en su madre durante una tarde fuera una nueva muerte.</p>
+<p>No lo es.</p>
+<p>El vínculo no debe renovarse mediante sufrimiento constante. Puedes descansar de él y regresar.</p>
+<h3>La vida anónima</h3>
+<p>Elige algo pequeño que pertenezca solo al futuro:</p>
+<ul>
+<li>una receta;</li>
+<li>un objeto nuevo;</li>
+<li>una ruta que ella nunca recorrió;</li>
+<li>un curso;</li>
+<li>una canción reciente;</li>
+<li>una amistad posterior;</li>
+<li>una frase que no heredaste.</li>
+</ul>
+<p>No busques que ella esté simbólicamente presente en todo. No conviertas el nuevo objeto en un monumento. Permite que una parte de tu vida sea anónima respecto de ella.</p>
+<p>Esto no la borra. Hace espacio.</p></div></section>
+<header class="part" id="tercera-parte-seguir-conversando-sin-quedarse-atrapado"><div class="lampdot"></div><p class="kicker">Tercera parte</p><h2>Seguir conversando sin quedarse atrapado</h2></header>
+<section class="chap" id="7-conversaciones-con-un-final-seguro" data-sec><div class="wrap"><h2><span class="n">7</span>Conversaciones con un final seguro</h2><p>Hablar con una persona muerta puede ser recuerdo, imaginación, ritual, oración o necesidad. Para algunas personas tiene sentido; para otras, no. No necesitas adoptarlo si te resulta artificial o te aleja de la realidad.</p>
+<p>Si eliges hacerlo, define un <strong>final seguro</strong>. La conversación no debería extenderse indefinidamente hasta que llegue el agotamiento.</p>
+<p>Decide antes:</p>
+<ul>
+<li>dónde;</li>
+<li>durante cuánto tiempo;</li>
+<li>con qué interruptor terminar;</li>
+<li>qué harás inmediatamente después.</li>
+</ul>
+<p>Ejemplo: diez minutos ante una mesa, con una bebida; al terminar, abrillantar una cucharilla y salir de la habitación.</p>
+<p>La acción final importa porque comunica al cuerpo: “Hubo una puerta de entrada y también una de salida”.</p>
+<h3>Tres cartas que no repiten lo mismo</h3>
+<p><strong>Carta 1: Lo que no pude decir</strong></p>
+<p>Escribe lo más concreto posible. No “extraño todo”. Escribe una escena, un aroma, una frase o una promesa.</p>
+<p><strong>Carta 2: Lo que ya no voy a preguntarte</strong></p>
+<p>Hay respuestas que solo otra persona podría dar. Reconocer que no llegarán no es resignarse ante una consigna moral. Es reducir la cantidad de veces que llamas a una puerta sin habitación detrás.</p>
+<p><strong>Carta 3: Lo que responderé en voz propia</strong></p>
+<p>Escribe una pregunta que le hacías a tu madre y después tu propia respuesta provisional.</p>
+<p>No finjas que es su voz. Distingue:</p>
+<ul>
+<li>lo que ella probablemente diría;</li>
+<li>lo que tú necesitas escuchar;</li>
+<li>lo que sabes que es verdad.</li>
+</ul>
+<p>Por ejemplo:</p>
+<blockquote>
+<p>Pregunta: “¿Hago bien en mudarme?”<br />
+Lo que imagino que ella diría: “No te vayas tan lejos.”<br />
+Lo que necesito escuchar: “Puedo sentir miedo y elegir.”<br />
+Lo que es cierto hoy: “Puedo comparar opciones y pedir opinión sin entregar la decisión”.</p>
+</blockquote>
+<p>La madre imaginada no tiene que ser el único lugar de autoridad.</p></div></section>
+<section class="chap" id="8-la-conversacion-falsa-y-el-banco-de-contradicciones" data-sec><div class="wrap"><h2><span class="n">8</span>La conversación falsa y el banco de contradicciones</h2><p>Es común poner solo un lado del vínculo en una conversación. Después de una muerte, idealizar puede parecer una deuda. La rabia puede sentirse prohibida. O, si el vínculo fue difícil, recordar lo bueno puede parecer una traición hacia uno mismo.</p>
+<p>Para evitar la conversación falsa, abre un <strong>banco de contradicciones</strong>. Cada ingreso debe aceptar dos verdades:</p>
+<blockquote>
+<p>“Me cuidó, y a veces no supo escucharme.”</p>
+<p>“La necesito, y estar con ella podía agotarme.”</p>
+<p>“Quería que viviera, y deseé que terminara su sufrimiento.”</p>
+<p>“Habría hecho cosas distintas, y en aquel momento actué con lo que podía.”</p>
+<p>“Me costó su abandono, y también agradezco una parte de mi vida sin ella.”</p>
+</blockquote>
+<p>La contradicción no es falta de resolución. Es una fotografía más completa.</p>
+<p>Escribe cinco:</p>
+<ul>
+<li>Me dio ______, y no pudo darme ______.</li>
+<li>La recuerdo por ______, y también por ______.</li>
+<li>Su muerte me quitó ______, y me dejó ______.</li>
+<li>Extraño ______, y no quiero repetir ______.</li>
+<li>La amo porque ______, y estoy enfadado por ______.</li>
+</ul>
+<p>Si estas frases hacen aparecer culpa, distingue culpa de costo.</p>
+<p><strong>Culpa</strong> es la idea de que hiciste algo dañino que debes responder.</p>
+<p><strong>Costo</strong> es que la realidad eligió, obligó o perdió posibilidades que afectaron a alguien.</p>
+<p>No todo costo es una falta moral. No llamaba todos los días: quizá cuidabas de tu salud, de tu trabajo, de tus hijos o llegabas al límite. Reconocer el costo no significa fabricar culpa. Si hubo una falta concreta, el trabajo puede incluir reparación o aprendizaje. Si no la hubo, mantén la palabra adecuada.</p></div></section>
+<section class="chap" id="9-el-museo-privado-recordar-sin-reconstruir-una-carcel" data-sec><div class="wrap"><h2><span class="n">9</span>El museo privado: recordar sin reconstruir una cárcel</h2><p>No necesitas conservar todo ni demostrar amor mediante la acumulación. Tampoco tienes que deshacerte de las cosas para probar que estás avanzando.</p>
+<p>Un museo privado es una colección deliberada, limitada y viva. Puede estar en una caja, una estantería o una carpeta digital. Su función no es guardar todo. Es evitar que todo objeto reclame la misma atención.</p>
+<p>Selecciona cinco objetos o documentos, cada uno con una función distinta:</p>
+<ol>
+<li><strong>El testigo:</strong> demuestra que existió algo importante.</li>
+<li><strong>El complejo:</strong> conserva una verdad que mezcla amor y dificultad.</li>
+<li><strong>La vida cotidiana:</strong> recuerda lo ordinario, no solo los hitos.</li>
+<li><strong>La herencia elegida:</strong> representa algo que quieres continuar.</li>
+<li><strong>La libertad:</strong> simboliza una vida que no quedó sometida al pasado.</li>
+</ol>
+<p>Para cada objeto escribe dos o tres líneas. No solo “este anillo era suyo”. Añade:</p>
+<blockquote>
+<p>“Lo conservo porque...<br />
+Lo abro o miro cuando...<br />
+Puede dejar de estar aquí si...”.</p>
+</blockquote>
+<p>Definir una condición de salida evita que el objeto se vuelva una prueba eterna de lealtad.</p>
+<p>Lo que no entra en el museo entra en otra decisión: foto, regalo, donación, reciclaje, préstamo, venta, pausa o destrucción. Ninguna categoría confirma por sí sola cuánto la querías.</p>
+<h3>La fecha de revisión</h3>
+<p>Fija una revisión dentro de seis meses o un año. No lo uses para obligarte a desprenderte. Úsalo para saber si la colección sigue expresando tu relación actual.</p>
+<p>El duelo puede cambiar y los objetos también necesitan cambiar de función. Hay artículos que hoy son sagrados y mañana son peso. No necesitas anticipar cuál será cada caso.</p></div></section>
+<header class="part" id="cuarta-parte-el-duelo-dentro-de-los-dias"><div class="lampdot"></div><p class="kicker">Cuarta parte</p><h2>El duelo dentro de los días</h2></header>
+<section class="chap" id="10-los-dias-invisibles" data-sec><div class="wrap"><h2><span class="n">10</span>Los días invisibles</h2><p>Los aniversarios se preparan. Lo más difícil puede llegar sin preparación.</p>
+<p>Ejemplos:</p>
+<ul>
+<li>alguien menciona una llamada telefónica;</li>
+<li>una receta no sale bien;</li>
+<li>recibes una noticia que solo ella entendería;</li>
+<li>tienes fiebre y buscas el cuidado de la infancia;</li>
+<li>llegas a una estación;</li>
+<li>ves dos tazas;</li>
+<li>alguien usa su frase;</li>
+<li>una niña se parece a tu madre;</li>
+<li>te conviertes en la persona de mayor edad de la familia.</li>
+</ul>
+<p>Estos son <strong>días invisibles</strong>: fechas sin reconocimiento social que desorganizan una parte muy concreta de ti.</p>
+<h3>Ritual de treinta segundos</h3>
+<p>Un ritual no debe ser grande. Puede durar menos de lo que tarda en llegar un autobús.</p>
+<p>Diseña uno con tres movimientos:</p>
+<ol>
+<li><strong>Nombrar:</strong> “Esto pertenece a ella.”</li>
+<li><strong>Ubicar:</strong> “Estoy en la vida actual, hoy es martes y tengo treinta y dos años.”</li>
+<li><strong>Elegir:</strong> “Durante la próxima hora necesito ______.”</li>
+</ol>
+<p>El orden de ese ritual importa. Primero reconoces la pertenencia emocional. Después vuelves al tiempo actual. Por último, eliges una acción proporcionada.</p>
+<p>Ejemplo:</p>
+<blockquote>
+<p>“Esta canción pertenece a los viajes con mi madre. Estoy en mi cocina, en diciembre. En la próxima hora necesito terminar el almuerzo y no revisar más fotografías.”</p>
+</blockquote>
+<p>No conviertas cada detonante en una ceremonia de una tarde. La frecuencia importa. Un ritual breve puede ser una frontera, no una evasión.</p>
+<h3>Mapa de lugares calientes</h3>
+<p>Durante una semana anota:</p>
+<ul>
+<li>qué disparó el dolor;</li>
+<li>dónde ocurrió;</li>
+<li>cuál era tu necesidad previa;</li>
+<li>qué lo agravó;</li>
+<li>qué lo volvió tolerable;</li>
+<li>qué sería útil preparar para la próxima vez.</li>
+</ul>
+<p>El objetivo no es controlar la memoria. Es descubrir patrones. Algunas oleadas llegan por asociación; otras, por hambre, cansancio, ruido o soledad.</p>
+<p>No siempre necesitas un significado profundo para una tarde difícil. A veces necesitas comer.</p></div></section>
+<section class="chap" id="11-el-cuerpo-de-la-ausencia" data-sec><div class="wrap"><h2><span class="n">11</span>El cuerpo de la ausencia</h2><p>Hay duelo que aparece como emoción y duelo que aparece como sistema nervioso: insomnio, sobresalto, digestión alterada, agotamiento, falta de concentración, dolor, desconexión.</p>
+<p>Si tu cuerpo ha interpretado la muerte como una alarma, decirle que ya entendió no basta. El cuerpo aprende por repetición, seguridad, nutrición, descanso, movimiento y tiempo.</p>
+<p>No conviertas cada tarea corporal en una obligación moral. No “deberías meditar más”. Prueba opciones y observa qué ocurre.</p>
+<h3>Tres estados corporales del duelo</h3>
+<p><strong>Inundación</strong></p>
+<p>Todo pasa demasiado rápido: llanto, rabia, palpitaciones, necesidad de escapar.</p>
+<p>La tarea inmediata no es comprender. Es reducir velocidad. Busca una habitación, un lugar estable, un objeto frío o tibio, respiración con exhalación más lenta y una persona que pueda estar sin preguntar.</p>
+<p><strong>Hundimiento</strong></p>
+<p>Todo se vuelve pesado: inmovilidad, desinterés, dificultad para iniciar, sueño o desconexión.</p>
+<p>La tarea no es motivarte con grandes razones. Es hacer el mínimo corporal: luz, agua, pies en el suelo, alimento sencillo, ventana, lavado o una salida de cinco minutos.</p>
+<p><strong>Suspensión</strong></p>
+<p>Pareces funcionar, pero no estás presente. Cumples, respondes, organizas; no sientes.</p>
+<p>La tarea puede ser recuperar contacto de manera gradual y segura: música, agua, temperatura, una narración hablada, una actividad manual.</p>
+<p>Si uno de estos estados dura, empeora o afecta seriamente tu funcionamiento, busca atención profesional. El libro puede ofrecer palabras, pero no diagnosticar ni tratar condiciones médicas o psicológicas.</p>
+<h3>La escala de presencia</h3>
+<p>Antes de una práctica, valora tu presencia de 0 a 4:</p>
+<ol start="0">
+<li>No sé dónde estoy.  </li>
+<li>Sé dónde estoy, pero no puedo participar.  </li>
+<li>Puedo participar en una tarea básica.  </li>
+<li>Puedo sentir y observar al mismo tiempo.  </li>
+<li>Tengo espacio suficiente para explorar.</li>
+</ol>
+<p>No uses el ejercicio profundo con puntuaciones 0 o 1. En esos estados, prioriza realidad, seguridad y compañía. Guarda las preguntas grandes para cuando tengas suficiente margen.</p></div></section>
+<section class="chap" id="12-cuando-los-consejos-son-otra-violencia" data-sec><div class="wrap"><h2><span class="n">12</span>Cuando los consejos son otra violencia</h2><p>Hay personas que responden al dolor con explicaciones. Algunas ayudan. Otras cierran la conversación porque quien escucha no soporta el silencio.</p>
+<p>Frases como “vive en ti”, “el tiempo cura”, “ahora es un ángel”, “sé fuerte” o “tiene que descansar” pueden ser verdaderas para quien las dice y agresivas para quien las recibe.</p>
+<p>No necesitas discutir cada frase. Puedes entrenar tres respuestas.</p>
+<h3>Respuesta de cierre</h3>
+<blockquote>
+<p>“Entiendo que quieres ayudar. Ahora necesito que no me expliques el duelo”.</p>
+</blockquote>
+<h3>Respuesta de necesidad</h3>
+<blockquote>
+<p>“No necesito una solución. ¿Puedes quedarte veinte minutos y escucharme?”</p>
+</blockquote>
+<h3>Respuesta de límite</h3>
+<blockquote>
+<p>“No quiero hablar de ella desde esa idea. Cambiemos de tema”.</p>
+</blockquote>
+<p>También puedes decidir no proteger al otro. No es tu deber tranquilizar a alguien que te hiere con un consejo inoportuno.</p>
+<h3>La lista de peticiones realizables</h3>
+<p>“Apóyame” es difícil de traducir. Formula peticiones observables:</p>
+<ul>
+<li>escribe el martes;</li>
+<li>acompáñame al médico;</li>
+<li>tráeme comida;</li>
+<li>no menciones la causa;</li>
+<li>escucha sin dar consejos;</li>
+<li>ayúdame a ordenar una carpeta;</li>
+<li>llámame entre las ocho y las nueve;</li>
+<li>pregúntame si quiero hablar, no si estoy bien.</li>
+</ul>
+<p>Un vínculo no falla por no adivinar. A veces falla porque nunca recibe información.</p>
+<h3>Las respuestas que no debes a nadie</h3>
+<p>No debes responder:</p>
+<ul>
+<li>cuánto tiempo necesitas;</li>
+<li>si tu madre “estaría orgullosa”;</li>
+<li>si ya estás superándolo;</li>
+<li>si crees en un destino;</li>
+<li>qué hiciste con sus cosas;</li>
+<li>si volverás a ser el de antes.</li>
+</ul>
+<p>Puedes contestar: “Todavía no lo sé”, “prefiero no explicarlo” o “esa pregunta es demasiado íntima”.</p></div></section>
+<header class="part" id="quinta-parte-la-relacion-despues-de-la-relacion"><div class="lampdot"></div><p class="kicker">Quinta parte</p><h2>La relación después de la relación</h2></header>
+<section class="chap" id="13-continuidad-sin-idealizacion" data-sec><div class="wrap"><h2><span class="n">13</span>Continuidad sin idealización</h2><p>El objetivo no es que la relación termine. Después de una muerte, las relaciones suelen continuar en una forma distinta. La dificultad es evitar que esa continuidad se convierta en obediencia, fantasía total o censura.</p>
+<p>Hay tres modalidades sanas de continuidad.</p>
+<h3>Continuidad práctica</h3>
+<p>Hacer una receta, atender una planta, visitar una tradición o conservar un conocimiento.</p>
+<p>La continuidad práctica transforma recuerdo en acción. Es importante que sea elegida: practicar lo que ella hacía puede honrarla, pero también puede ser una obligación que no deseas.</p>
+<h3>Continuidad narrativa</h3>
+<p>Contar su historia, incluyendo conflictos, tonos, errores y cambios. No conviertas a tu madre en un personaje impecable o monstruoso solo para hacer más fácil el relato.</p>
+<p>Una buena memoria permite que una persona haya sido más de una cosa.</p>
+<h3>Continuidad de criterio</h3>
+<p>Preguntar: “¿Qué puedo aprender de su vida, y qué necesito aprender de otra manera?”</p>
+<p>No es “¿qué haría ella?”, sino:</p>
+<blockquote>
+<p>“¿Qué hacía ella que era útil?<br />
+¿Qué hacía que le costó demasiado?<br />
+¿Qué parte corresponde a mi contexto?”</p>
+</blockquote>
+<h3>El consejo postumo con corrección</h3>
+<p>Piensa en tres consejos que imaginas recibir de ella. Escríbelos en su supuesto estilo. Después corrige cada uno con tu realidad actual:</p>
+<ul>
+<li>El consejo: “No gastes dinero en tonterías”.</li>
+<li>La corrección: “Puedo aprender a revisar mis gastos sin castigar toda alegría”.</li>
+</ul>
+<p>El consejo: “La familia siempre primero”.</p>
+<p>La corrección: “Puedo cuidar sin abandonar mis límites”.</p>
+<p>El consejo: “No hables de esto fuera”.</p>
+<p>La corrección: “Puedo elegir a personas capaces de cuidar una verdad”.</p>
+<p>Esto permite seguir una voz sin que esa voz gobierne.</p></div></section>
+<section class="chap" id="14-las-lealtades-que-nadie-deberia-pagar" data-sec><div class="wrap"><h2><span class="n">14</span>Las lealtades que nadie debería pagar</h2><p>Un dolor prolongado puede contener una lealtad invisible: “Si dejo de sufrir, demostraré que no era tan importante”, “si vivo bien, olvidaré”, “si me permito enfadar, perderé el derecho a extrañar”.</p>
+<p>Estas no son ideas irracionales. A veces se aprendieron en familias donde el amor se medía por sacrificio. Si sufrir era la prueba de cercanía, dejar de sufrir activa la alarma.</p>
+<p>Escribe la frase con la que tu dolor intenta demostrar amor. Podría ser:</p>
+<ul>
+<li>“No puedo alegrarme porque ella ya no puede.”</li>
+<li>“Mantengo todo igual para que siga presente.”</li>
+<li>“No hablar de su muerte me protege de traicionarla.”</li>
+<li>“Mi obligación es permanecer donde ella me dejó.”</li>
+</ul>
+<p>Luego formula una lealtad alternativa que conserve el amor sin exigir el despojo:</p>
+<blockquote>
+<p>“Demostraré que fue importante dejando que su vida afecte mis elecciones, no dejando que su muerte ocupe todas.”</p>
+<p>“Puedo llevarla a mi historia sin hacer de ella el título de cada capítulo.”</p>
+<p>“El sufrimiento no es el único idioma del vínculo.”</p>
+</blockquote>
+<p>Si la nueva frase no te convence, no la repitas como consigna. Úsala como hipótesis.</p>
+<h3>Prueba de bajo riesgo</h3>
+<p>Elige una acción agradable de diez minutos que normalmente evitarías por culpa. Fíjate en tres momentos:</p>
+<ol>
+<li>la culpa antes;</li>
+<li>lo que realmente ocurre durante;</li>
+<li>qué sucede después.</li>
+</ol>
+<p>No evalúes si “te hizo feliz”. Evalúa si la alegría disminuyó realmente el recuerdo, si sucedió una catástrofe o si descubres que ambos estados coexistieron.</p>
+<p>A menudo el miedo predice un desastre que la experiencia no confirma.</p></div></section>
+<section class="chap" id="15-una-madre-que-cabe-en-una-vida" data-sec><div class="wrap"><h2><span class="n">15</span>Una madre que cabe en una vida</h2><p>No puedes decidir cuánto duele, pero puedes construir un lugar donde el dolor no necesite llenar todo.</p>
+<p>Llamaremos <strong>contorno</strong> al perímetro que permite recordar una relación sin convertirla en clima permanente. El contorno no es represión. Incluye puertas:</p>
+<ul>
+<li>momentos para recordar;</li>
+<li>momentos para actuar;</li>
+<li>momentos para descansar;</li>
+<li>relaciones que no hablan todo el tiempo de la pérdida;</li>
+<li>compromisos con el cuerpo;</li>
+<li>futuro;</li>
+<li>otras identidades.</li>
+</ul>
+<p>Un contorno demasiado rígido apaga la emoción. Uno demasiado poroso deja que cada experiencia sea absorbida por la ausencia.</p>
+<h3>Diseño de una semana con contorno</h3>
+<p>Distribuye la semana de manera realista:</p>
+<ul>
+<li>un espacio breve y definido para la memoria;</li>
+<li>un encuentro humano;</li>
+<li>una tarea corporal;</li>
+<li>una tarea futura;</li>
+<li>una tarea doméstica;</li>
+<li>un momento sin tema;</li>
+<li>descanso sin justificar.</li>
+</ul>
+<p>No necesitas completar un calendario ideal. Elige cuatro casillas. El contorno se crea con repetición, no con una semana perfecta.</p>
+<h3>La frase insuficiente</h3>
+<p>No busques una frase definitiva. Puedes terminar este recorrido con una frase provisional:</p>
+<blockquote>
+<p>“Aún duele, pero ya no es la única verdad que sucede.”</p>
+<p>“Puedo extrañarla y también atender este día.”</p>
+<p>“La muerte cambió mi vida; no tiene que firmar cada una de mis decisiones.”</p>
+<p>“Su ausencia es grande. Mi vida tampoco es pequeña.”</p>
+</blockquote>
+<p>Una frase insuficiente deja espacio para seguir. A veces una verdad que puede revisarse protege mejor que una certeza rígida.</p></div></section>
+<header class="part" id="sexta-parte-catorce-dias-para-recuperar-orientacion"><div class="lampdot"></div><p class="kicker">Sexta parte</p><h2>Catorce días para recuperar orientación</h2></header>
+<section class="chap" id="catorce-dias" data-sec><div class="wrap"><p>Este programa no es una cura. Es una secuencia para descubrir dónde se encuentra el dolor y qué respuestas lo vuelven un poco más habitable.</p>
+<p>Cada día tiene una sola tarea principal. Si estás desbordado, reduce el tiempo o pausa la secuencia. No intentes compensar después; la fecha del calendario importa menos que la capacidad de estar presente.</p><p class="dayline" id="dayline"></p></div><div class="days"><article class="day" data-day="1"><h2><span class="n">Día 1.</span> La pérdida sin una sola palabra</h2><p>Completa:</p>
+<blockquote>
+<p>“Perdí a una persona, pero también perdí ______, ______ y ______”.</p>
+</blockquote>
+<p>Finaliza con una necesidad pequeña que tenga el presente.</p><label for="day-1"><input type="checkbox" id="day-1"> Hecho hoy</label></article><article class="day" data-day="2"><h2><span class="n">Día 2.</span> La dirección del dolor</h2><p>Anota cinco momentos intensos. Clasifícalos: pasado, presente, futuro, cuerpo o identidad. No necesita salir de ahí.</p><label for="day-2"><input type="checkbox" id="day-2"> Hecho hoy</label></article><article class="day" data-day="3"><h2><span class="n">Día 3.</span> La función</h2><p>Elige una sola función materna que tu mente busca hoy. Distingue lo que necesita y lo que es irreemplazable.</p><label for="day-3"><input type="checkbox" id="day-3"> Hecho hoy</label></article><article class="day" data-day="4"><h2><span class="n">Día 4.</span> Dos apoyos</h2><p>Distribuye esa necesidad entre dos apoyos. Uno puede ser una persona; el otro, un recurso práctico o corporal. Haz una petición concreta.</p><label for="day-4"><input type="checkbox" id="day-4"> Hecho hoy</label></article><article class="day" data-day="5"><h2><span class="n">Día 5.</span> La contradicción</h2><p>Escribe cinco frases con “y”. No uses “pero”: esa palabra suele borrar el primer término.</p><label for="day-5"><input type="checkbox" id="day-5"> Hecho hoy</label></article><article class="day" data-day="6"><h2><span class="n">Día 6.</span> El inventario corporal</h2><p>Localiza tu estado: inundación, hundimiento o suspensión. Elige una respuesta mínima para el cuerpo. Detente la exploración emocional si tu presencia baja.</p><label for="day-6"><input type="checkbox" id="day-6"> Hecho hoy</label></article><article class="day" data-day="7"><h2><span class="n">Día 7.</span> Un día no dedicado</h2><p>Elige una actividad que no conviertas en recuerdo, tributo o símbolo. Déjala ser ordinaria. Al terminar, pregunta: “¿Mi relación perdió algo por esto?”.</p><label for="day-7"><input type="checkbox" id="day-7"> Hecho hoy</label></article><article class="day" data-day="8"><h2><span class="n">Día 8.</span> Una devolución</h2><p>Nombra una obligación, culpa o mandato que no deseas conservar. Escribe una devolución sin condena.</p><label for="day-8"><input type="checkbox" id="day-8"> Hecho hoy</label></article><article class="day" data-day="9"><h2><span class="n">Día 9.</span> Un permiso futuro</h2><p>Formula un permiso específico. Realiza una versión pequeña de lo que autoriza.</p><label for="day-9"><input type="checkbox" id="day-9"> Hecho hoy</label></article><article class="day" data-day="10"><h2><span class="n">Día 10.</span> Un objeto</h2><p>Selecciona un objeto para el museo privado. Define por qué está, cuándo se mira y bajo qué circunstancias podría salir.</p><label for="day-10"><input type="checkbox" id="day-10"> Hecho hoy</label></article><article class="day" data-day="11"><h2><span class="n">Día 11.</span> Un límite al consejo</h2><p>Prepara una respuesta de cierre o necesidad. Si aparece una conversación difícil, úsala una vez. Observar qué ocurre también es información.</p><label for="day-11"><input type="checkbox" id="day-11"> Hecho hoy</label></article><article class="day" data-day="12"><h2><span class="n">Día 12.</span> Una conversación segura</h2><p>Escribe durante diez minutos a tu madre. Luego cierra con una tarea del mundo actual que dure cinco minutos.</p><label for="day-12"><input type="checkbox" id="day-12"> Hecho hoy</label></article><article class="day" data-day="13"><h2><span class="n">Día 13.</span> Una prueba de alegría</h2><p>Haz algo agradable, pequeño y no explicable como homenaje. Registra la culpa, la experiencia y el resultado. No lo califiques como éxito o fracaso; observa la diferencia entre miedo y realidad.</p><label for="day-13"><input type="checkbox" id="day-13"> Hecho hoy</label></article><article class="day" data-day="14"><h2><span class="n">Día 14.</span> La frase provisional</h2><p>Escribe una frase que:</p>
+<ul>
+<li>reconozca que ella murió;</li>
+<li>reconozca que tú sigues;</li>
+<li>no prometa que dejará de doler;</li>
+<li>mencione una acción próxima.</li>
+</ul>
+<p>Ejemplo:</p>
+<blockquote>
+<p>“Mi madre no volverá, yo sí necesito dormir esta noche y mañana pediré a alguien que me acompañe”.</p>
+</blockquote>
+<p>La utilidad está en la acción próxima.</p><label for="day-14"><input type="checkbox" id="day-14"> Hecho hoy</label></article></div></section>
+<header class="part" id="apendices"><div class="lampdot"></div><p class="kicker">Al final</p><h2>Apéndices</h2></header>
+<section class="chap" id="a-guia-para-una-conversacion-de-apoyo" data-sec><div class="wrap"><h2>A. Guía para una conversación de apoyo</h2><p>Si alguien cercano necesita este libro, no es necesario leerlo por esa persona. Puedes decir:</p>
+<blockquote>
+<p>“No voy a exigirte que superes nada. Puedo ayudarte con una parte concreta”.</p>
+</blockquote>
+<p>Preguntas útiles:</p>
+<ul>
+<li>¿Quieres compañía, escucha, ayuda práctica o silencio?</li>
+<li>¿Qué función quedó más sola hoy?</li>
+<li>¿Hay algo que mi consejo podría empeorar?</li>
+<li>¿Te gustaría hablar ahora o después?</li>
+<li>¿Qué haría que la siguiente hora fuera un poco más segura o tolerable?</li>
+</ul>
+<p>Preguntas que suelen cerrar la conversación:</p>
+<ul>
+<li>¿Cuánto tiempo piensas estar así?</li>
+<li>¿No crees que ella querría verte feliz?</li>
+<li>¿No deberías pasar página?</li>
+<li>¿Por qué sigues teniendo sus cosas?</li>
+<li>¿No has hecho terapia?</li>
+</ul>
+<p>Ofrecerse no significa prometer disponibilidad permanente. Es mejor ofrecer un límite que sí puedes cumplir que una presencia ilimitada que desaparecerá.</p></div></section>
+<section class="chap" id="b-cuando-el-duelo-se-mezcla-con-una-relacion-dificil" data-sec><div class="wrap"><h2>B. Cuando el duelo se mezcla con una relación difícil</h2><p>No todas las madres fueron seguras. Su muerte puede despertar:</p>
+<ul>
+<li>alivio;</li>
+<li>vergüenza por ese alivio;</li>
+<li>rabia;</li>
+<li>necesidad de una reconciliación imposible;</li>
+<li>miedo a convertirse en ella;</li>
+<li>tristeza por lo que nunca fue.</li>
+</ul>
+<p>No tienes que producir cariño retroactivo. Tampoco debes convertir la historia en un solo veredicto.</p>
+<p>Puedes escribir:</p>
+<blockquote>
+<p>“No tuve la madre que necesitaba. Hay una niña, niño o joven dentro de mi historia que todavía merece cuidados. No voy a exigirle que perdone para calificar como alguien que hace bien el duelo”.</p>
+</blockquote>
+<p>El perdón puede ser una decisión, una práctica espiritual o una necesidad. También puede ser irrelevante. No es la llave universal.</p>
+<h3>Tres duelos en una relación difícil</h3>
+<ol>
+<li>Duelo por lo que ocurrió.</li>
+<li>Duelo por lo que no ocurrió.</li>
+<li>Duelo por la posibilidad de que ocurriera en el futuro.</li>
+</ol>
+<p>La tercera capa puede ser decisiva. Incluso después de años de distancia, mientras la madre vive existe una posibilidad, por remota que sea, de recibir una explicación o protección. La muerte cierra esa puerta de una manera diferente.</p>
+<p>Reconoce esa esperanza sin exigir que haya sido realista.</p></div></section>
+<section class="chap" id="c-senales-de-que-necesitas-mas-apoyo" data-sec><div class="wrap"><h2>C. Señales de que necesitas más apoyo</h2><p>Busca ayuda profesional o sanitaria si:</p>
+<ul>
+<li>no puedes mantener necesidades básicas durante varios días;</li>
+<li>el consumo de alcohol, medicamentos u otras sustancias aumenta;</li>
+<li>no duermes o comes de forma sostenida;</li>
+<li>tienes pensamientos de muerte o daño;</li>
+<li>te sientes perseguido por voces, visiones o sensaciones que no puedes situar;</li>
+<li>la atención al trabajo, estudio o cuidado de otros se vuelve inviable;</li>
+<li>permaneces sin interacción humana de forma prolongada;</li>
+<li>los síntomas físicos empeoran.</li>
+</ul>
+<p>Buscar ayuda no confirma que el duelo sea “anormal”. Confirma que ha alcanzado más recursos de los que una persona puede sostener sola.</p>
+<p>Cuando contactes a un profesional, puedes llevar este resumen:</p>
+<blockquote>
+<p>“La persona que murió fue ______. La fecha fue ______. Mis principales cambios son ______. Lo que más me cuesta ahora es ______. Mi necesidad inmediata es ______. Mi riesgo de hacerme daño hoy es ______”.</p>
+</blockquote>
+<p>Pide explícitamente que te ayuden a evaluar atención psicológica, psiquiátrica, social o médica si corresponde. Distintos problemas requieren distintos tipos de apoyo.</p></div></section>
+<section class="chap" id="d-la-pagina-para-los-dias-mas-dificiles" data-sec><div class="wrap"><h2>D. La página para los días más difíciles</h2><p>Si hoy no puedes usar este libro, conserva solo esto:</p>
+<ol>
+<li>No necesito resolver la muerte en este momento.</li>
+<li>Debo localizar mi cuerpo en este día.</li>
+<li>Necesito una necesidad pequeña.</li>
+<li>Necesito una persona o un servicio, no una explicación.</li>
+<li>La próxima acción debe ser segura y posible.</li>
+</ol>
+<p>Completa:</p>
+<ul>
+<li>Estoy en ______.</li>
+<li>Hoy es ______.</li>
+<li>Mi respiración está ______.</li>
+<li>Mi necesidad básica más urgente es ______.</li>
+<li>La persona o recurso que puedo contactar es ______.</li>
+<li>La acción que haré en los próximos diez minutos es ______.</li>
+</ul>
+<p>Si estás en peligro inmediato, ve hacia personas, un servicio de emergencia o un entorno seguro. No te quedes solo con la página.</p></div></section>
+<section class="chap" id="epilogo" data-sec><div class="wrap"><h2>Epílogo</h2><p>El duelo no termina necesariamente con una revelación. A veces lo que llamamos recuperación no es una gran aceptación, sino una sucesión de decisiones pequeñas:</p>
+<p>abrir una ventana;<br />
+pedir una comida;<br />
+decir que no;<br />
+reír sin explicar la risa;<br />
+recordar una discusión;<br />
+guardar una receta;<br />
+desechar otra cosa;<br />
+contar una historia verdadera;<br />
+dejar un martes en paz.</p>
+<p>Tu madre murió, pero lo que fue entre ustedes no es un objeto fijo. Seguirá cambiando mientras cambies tú.</p>
+<p>Tal vez nunca tengas una respuesta completa. Puedes tener, sin embargo, una red, un contorno, un ritual breve, una contradicción honesta y una acción para esta hora.</p>
+<p>Eso no es una solución ornamental.</p>
+<p>Es una forma de seguir.</p></div></section>
+<section class="chap" id="pagina-final" data-sec><div class="wrap"><p class="kicker">Para ti</p><h2>Página final</h2><p>Escribe la fecha.</p><div class="final"><input type="date" id="pf-date" aria-label="Fecha"><h3>Lo que descubrí que realmente había perdido</h3><textarea id="pf-0" placeholder="Escribe aquí." aria-label="Lo que descubrí que realmente había perdido"></textarea><h3>La función que quedó más sola</h3><textarea id="pf-1" placeholder="Escribe aquí." aria-label="La función que quedó más sola"></textarea><h3>Las dos ayudas que pueden sostener una parte</h3><textarea id="pf-2" placeholder="Escribe aquí." aria-label="Las dos ayudas que pueden sostener una parte"></textarea><h3>Lo que prefiero conservar</h3><textarea id="pf-3" placeholder="Escribe aquí." aria-label="Lo que prefiero conservar"></textarea><h3>Lo que necesito transformar o devolver</h3><textarea id="pf-4" placeholder="Escribe aquí." aria-label="Lo que necesito transformar o devolver"></textarea><h3>Lo que me permito vivir a partir de ahora</h3><textarea id="pf-5" placeholder="Escribe aquí." aria-label="Lo que me permito vivir a partir de ahora"></textarea><h3>Mi próxima acción segura, pequeña y posible</h3><textarea id="pf-6" placeholder="Escribe aquí." aria-label="Mi próxima acción segura, pequeña y posible"></textarea><p class="saved" id="saved">Lo que escribas se guarda solo en este dispositivo, y nadie más puede leerlo.</p><blockquote>No necesitas que esta página sea valiente. Solo necesitas que sea tuya.</blockquote></div></div></section>
+</main>
+
+<footer>
+  <p class="big">Es una forma de seguir.</p>
+  <small>Cristian Gomez<br>Un librito de apoyo. No reemplaza atención médica ni psicológica.</small>
+</footer>
+
+<button class="sos" id="sosOpen">Hoy es un día difícil</button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sosTitle">
+  <div class="sheet">
+    <button class="chip x" id="sosClose">Cerrar</button>
+    <p class="kicker">Si hoy no puedes usar el libro</p>
+    <h2 id="sosTitle">Conserva solo esto</h2>
+    <p>Si hoy no puedes usar este libro, conserva solo esto:</p>
+<ol>
+<li>No necesito resolver la muerte en este momento.</li>
+<li>Debo localizar mi cuerpo en este día.</li>
+<li>Necesito una necesidad pequeña.</li>
+<li>Necesito una persona o un servicio, no una explicación.</li>
+<li>La próxima acción debe ser segura y posible.</li>
+</ol>
+<p>Completa:</p>
+<ul>
+<li>Estoy en ______.</li>
+<li>Hoy es ______.</li>
+<li>Mi respiración está ______.</li>
+<li>Mi necesidad básica más urgente es ______.</li>
+<li>La persona o recurso que puedo contactar es ______.</li>
+<li>La acción que haré en los próximos diez minutos es ______.</li>
+</ul>
+<p>Si estás en peligro inmediato, ve hacia personas, un servicio de emergencia o un entorno seguro. No te quedes solo con la página.</p>
+    <div class="safety"><h3>Una nota de seguridad</h3><p>Si tienes pensamientos de hacerte daño, de no querer despertar, o sientes que podrías perder el control, no lo atravieses solo. Contacta servicios de emergencia o crisis de tu país, una persona de confianza o un profesional de salud mental. Si no puedes hablar, envía un mensaje literal: “No estoy seguro de mí. Necesito compañía”.</p>
+<p>Este librito es un apoyo y no reemplaza atención médica o psicológica. Pedir ayuda especializada no significa que los demás recursos hayan fracasado. Puede significar que tu dolor necesita más de una lengua, más de un lugar o más de una persona.</p></div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* tema */
+const root=document.documentElement;
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme)};
+const th=store.get('theme',null);if(th)root.dataset.theme=th;
+
+/* índice */
+const drawer=$('#drawer'),scrim=$('#scrim');
+const menu=o=>{drawer.classList.toggle('open',o);scrim.classList.toggle('on',o);$('#openMenu').setAttribute('aria-expanded',o);if(o)$('#closeMenu').focus()};
+$('#openMenu').onclick=()=>menu(true);$('#closeMenu').onclick=()=>menu(false);scrim.onclick=()=>menu(false);
+$$('#drawer a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+
+/* días difíciles */
+const modal=$('#modal');
+const sos=o=>{modal.classList.toggle('open',o);if(o)$('#sosClose').focus();else $('#sosOpen').focus()};
+$('#sosOpen').onclick=()=>sos(true);$('#sosClose').onclick=()=>sos(false);
+modal.addEventListener('click',e=>{if(e.target===modal)sos(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){sos(false);menu(false)}});
+
+/* progreso, lámparas leídas */
+const secs=$$('[data-sec]'),links=new Map($$('#drawer a').map(a=>[a.getAttribute('href').slice(1),a]));
+const read=new Set(store.get('read',[]));
+read.forEach(id=>links.get(id)?.classList.add('read'));
+const bar=$('#bar'),top=$('#top'),hero=$('#hero');
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  top.classList.toggle('show',scrollY>hero.offsetHeight*.7);
+  let cur=null;
+  secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.4)cur=s.id;if(r.bottom<innerHeight*.5&&!read.has(s.id)){read.add(s.id);links.get(s.id)?.classList.add('read');store.set('read',[...read])}});
+  links.forEach((a,id)=>a.classList.toggle('here',id===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* aparición suave (visible por defecto; solo se oculta lo que está más abajo) */
+if(!reduce&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $$('section.chap > .wrap > *, .day, .part > *, .final').forEach(el=>{
+    if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre','rv');io.observe(el)}
+  });
+}
+
+/* catorce días */
+const done=new Set(store.get('days',[]));
+$$('.day').forEach(d=>{
+  const cb=d.querySelector('input'),id=d.dataset.day;
+  cb.checked=done.has(id);d.classList.toggle('done',cb.checked);
+  cb.onchange=()=>{d.classList.toggle('done',cb.checked);cb.checked?done.add(id):done.delete(id);store.set('days',[...done]);count();if(cb.checked)burst(d)};
+});
+function count(){const n=done.size,el=$('#dayline');if(el)el.textContent=n?`${n} de 14 lámparas encendidas`:'Una lámpara por día. Enciéndelas a tu ritmo.'}
+count();
+
+/* página final */
+$$('.final textarea,.final input[type=date]').forEach(t=>{
+  const k='f_'+t.id;t.value=store.get(k,'');
+  t.addEventListener('input',()=>{store.set(k,t.value);$('#saved').textContent='Guardado solo en este dispositivo.'});
+});
+
+/* luciérnagas */
+const cv=$('#fx'),ctx=cv.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2),flies=[];
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function fly(x,y,boost){return{x:x??Math.random()*W,y:y??Math.random()*H,r:1+Math.random()*2.4,a:Math.random()*6.28,s:.15+Math.random()*.35,ph:Math.random()*6.28,life:boost?1:0,boost}}
+function init(){size();const n=Math.round(Math.min(46,W/22));flies=Array.from({length:n},()=>fly())}
+init();addEventListener('resize',init);
+function burst(el){if(reduce)return;const r=hero.getBoundingClientRect();for(let i=0;i<14;i++)flies.push(fly(W/2+(Math.random()-.5)*120,H*.3+Math.random()*60,true))}
+let lit=false;$('#lamp').onclick=()=>{lit=!lit;hero.classList.toggle('lit',lit);if(lit)burst();$('#lamp').setAttribute('aria-label',lit?'Bajar la luz':'Encender más luz');$('.hint').textContent=lit?'Aquí estás acompañado':'Toca la lámpara'};
+let t=0,vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+function frame(){
+  if(vis){
+    ctx.clearRect(0,0,W,H);t+=.016;
+    for(let i=flies.length-1;i>=0;i--){const f=flies[i];
+      f.a+=Math.sin(t+f.ph)*.02;f.x+=Math.cos(f.a)*f.s;f.y+=Math.sin(f.a)*f.s-.12*(f.boost?2:.4);
+      if(f.boost){f.life-=.004;if(f.life<=0){flies.splice(i,1);continue}}
+      if(f.y<-10)f.y=H+10;if(f.x<-10)f.x=W+10;if(f.x>W+10)f.x=-10;
+      const tw=.35+.65*Math.abs(Math.sin(t*.8+f.ph)),al=tw*(f.boost?f.life:1)*(lit?1:.75);
+      const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*7);
+      g.addColorStop(0,`rgba(255,226,160,${al})`);g.addColorStop(.25,`rgba(247,190,98,${al*.35})`);g.addColorStop(1,'rgba(247,190,98,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r*7,0,6.283);ctx.fill();
+    }
+  }
+  if(!reduce)requestAnimationFrame(frame);
+}
+frame();
+if(reduce){ctx.clearRect(0,0,W,H);flies.forEach(f=>{const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*7);g.addColorStop(0,'rgba(255,226,160,.7)');g.addColorStop(1,'rgba(247,190,98,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r*7,0,6.283);ctx.fill()})}
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
